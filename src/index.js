@@ -44,7 +44,11 @@ async function tocar(i) {
   let r;
   try { r = await resolver(i.options.getString('busca', true)); } catch (e) {
     console.error('resolver', e.message);
-    return i.editReply(`❌ ${e.message}`);
+    const bloqueio = /sign in|confirm you|not a bot|cookies/i.test(e.message);
+    const limpo = e.message.replace(/https?:\/\/\S+/g, '').replace(/\s+/g, ' ').trim().slice(0, 300);
+    return i.editReply(bloqueio
+      ? '❌ O YouTube bloqueou o servidor do bot. O administrador precisa atualizar os cookies da conta (ou use um link do SoundCloud).'
+      : `❌ ${limpo}`);
   }
 
   let s = existente;
