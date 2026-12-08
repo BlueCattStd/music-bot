@@ -1,0 +1,15 @@
+[Unit]
+Description=Leclerc Music (bot de musica do Discord)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/music-bot
+EnvironmentFile=/home/ubuntu/music-bot/.env
+ExecStart=/usr/bin/node --max-old-space-size=300 src/index.js
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
